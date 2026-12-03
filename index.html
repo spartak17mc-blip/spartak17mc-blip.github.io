@@ -8,7 +8,7 @@
 <title>The Spartec Web — сайты и лендинги под ключ</title>
 <meta name="description" content="Профессиональная разработка современных сайтов и лендингов под ключ: стратегия, дизайн, разработка и запуск. Быстрая загрузка, безупречная адаптивность, продуманный путь клиента к заявке.">
 <meta name="theme-color" content="#000000">
-<!-- Security: only our own code and Google Fonts; network requests only to our own origin and the lead endpoint
+<!-- Security: only our own code and fonts; network requests only to our own origin and the lead endpoint
      (if LEADS.endpoint changes, change connect-src here too); no plugins, no foreign frames, no eval -->
 <script>
 /* anti-clickjacking: GitHub Pages can't send X-Frame-Options / frame-ancestors (and a <meta> CSP can't carry
@@ -19,7 +19,7 @@ if (window.self !== window.top) {
   try { window.top.location.replace(window.self.location.href); } catch (e) {}
 }
 </script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://spartec-leads.spartak17mc.workers.dev; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://spartec-leads.spartak17mc.workers.dev; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="The Spartec Web — сайты и лендинги под ключ">
 <meta property="og:site_name" content="The Spartec Web">
@@ -35,9 +35,9 @@ if (window.self !== window.top) {
 <link rel="canonical" href="https://spartak17mc-blip.github.io/">
 <meta property="og:url" content="https://spartak17mc-blip.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c7d2fe'/%3E%3Cstop offset='1' stop-color='%237dd3fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%230b1020'/%3E%3Cpath d='M41 22c-2-3-5-4-9-4-6 0-10 3-10 8 0 11 20 6 20 16 0 5-4 8-11 8-4 0-8-2-10-5' stroke='url(%23g)' stroke-width='5.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- fonts live on our own server: loading them from Google would send every visitor's IP address there without consent (DSGVO) -->
+<link rel="preload" href="fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* device tier, decided once before anything renders: touch phones/tablets and weak computers get "lite"
    (fewer vortex particles, 30 fps cap, lighter effects). CSS reads html.lite / html.touch, scripts read window.PERF. */
@@ -46,6 +46,9 @@ if (window.self !== window.top) {
   var touch = m("(pointer: coarse)") && !m("(pointer: fine)");
   var weak = (n.hardwareConcurrency || 4) <= 4 || (n.deviceMemory || 4) <= 4 || !!(n.connection && n.connection.saveData);
   d.classList.add("js", "intro-on");
+  // sections below the first screen are laid out one by one while the visitor reads the launch screen, instead of all
+  // at once during page load (see "below the fold" in the main script); a direct link to a section needs them at once
+  if (!location.hash) d.classList.add("defer");
   if (touch) d.classList.add("touch");
   var mobile = touch || m("(max-width: 767px)");
   if (touch || weak) d.classList.add("lite");
@@ -54,6 +57,16 @@ if (window.self !== window.top) {
 })();
 </script>
 <style>
+/* ================= FONTS (SIL Open Font License) ================= */
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/inter-tight-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/inter-tight-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/inter-tight-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/jetbrains-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 500;font-display:swap;src:url(fonts/playfair-display-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 500;font-display:swap;src:url(fonts/playfair-display-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 500;font-display:swap;src:url(fonts/playfair-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* ================= TOKENS ================= */
 :root{
   --bg:#000;--bg-2:#0a0f1d;
@@ -166,9 +179,9 @@ html.lite .beam-live:not(:hover)::before{animation:none;opacity:0}
 /* ================= HEADER ================= */
 /* floating dock-style bar, centred */
 .header{position:fixed;top:14px;left:0;right:0;z-index:60;pointer-events:none}
-.header-in{pointer-events:auto;max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 8px 0 14px;border-radius:999px;transition:background .6s var(--ease)}
+.header-in{pointer-events:auto;max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 8px 0 14px;border-radius:999px;transition:background .6s var(--ease)}
 .header.scrolled .header-in{background:rgba(8,8,12,0.62)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16.5px;letter-spacing:-.025em}
+.logo{display:flex;align-items:center;flex:none;white-space:nowrap;gap:10px;font-weight:600;font-size:16.5px;letter-spacing:-.025em}
 .logo-mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
 .logo-mark svg{width:15px;height:15px}
 .logo .lg-the,.logo .lg-web{color:var(--muted);font-weight:400}
@@ -464,7 +477,12 @@ html.intro-on body{overflow:hidden}
 /* on launch the small header slides in; the (very tall, glass-filled) page body only fades — moving or scaling it
    would re-render every glass panel's blur on every frame of the launch, which is what made phones stutter */
 html.intro-on .header{opacity:0;transform:translateY(18px)}
-html.intro-on main,html.intro-on footer{opacity:0}
+/* almost — not fully — transparent: the browser skips drawing anything at opacity 0, so the whole first screen used to
+   be drawn for the first time exactly when the vortex launched (a visible jerk on a first visit) */
+html.intro-on main{opacity:.004}
+html.intro-on footer{opacity:0}
+html.intro-on .beams i{animation-play-state:paused}
+html.defer main>.section:not(.now),html.defer footer:not(.now){content-visibility:hidden;contain-intrinsic-size:auto 1100px}
 html.intro-on #dust{opacity:0}
 
 .intro-panel{position:relative;width:min(680px,100%);padding:48px 48px 38px;border-radius:28px;text-align:center;
@@ -559,7 +577,8 @@ html.intro-on #dust{opacity:0}
 .pl-status{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);min-height:1.4em;transition:opacity .3s}
 .pl-scan{position:relative;width:140px;height:1px;background:rgba(255,255,255,.08);overflow:hidden}
 .pl-scan::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,#c7d2fe,transparent);animation:pl-scan 1.4s ease-in-out infinite}
-@keyframes pl-scan{from{left:-40%}to{left:100%}}
+/* transform, not "left": runs on the compositor, so it keeps moving while the page is still being prepared */
+@keyframes pl-scan{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
 
 /* step 2 waits for the preloader: story panel and HUD stay hidden until html.loaded */
 html:not(.loaded) .intro-panel,html:not(.loaded) .hud{opacity:0;animation:none}
@@ -725,6 +744,34 @@ html.intro-on .quiz-fab,.menu-open .quiz-fab,body.modal-open .quiz-fab,.quiz-fab
   .quiz{right:12px;left:12px;width:auto;bottom:70px}
 }
 
+/* ================= ASSISTANT (reuses the quiz panel look; its button sits above the quiz button) ================= */
+.quiz-fab.chat-fab{bottom:74px}
+.quiz.chat{bottom:20px;display:flex;flex-direction:column;max-height:min(620px,calc(100dvh - 110px))}
+.chat-log{flex:1;min-height:120px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;margin:0 -6px 12px;padding:0 6px}
+.chat-msg{max-width:90%;padding:10px 13px;border-radius:16px 16px 16px 5px;font-size:14.5px;line-height:1.5;color:#dfe3ee;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);overflow-wrap:anywhere}
+.chat-msg.me{align-self:flex-end;border-radius:16px 16px 5px 16px;color:#fff;background:rgb(from var(--vibe-a) r g b / .18);border-color:rgb(from var(--vibe-a) r g b / .3)}
+.chat-msg p+p{margin-top:8px}
+.chat-msg a{color:var(--vibe-a);text-decoration:underline;text-underline-offset:3px}
+.chat-acts{display:flex;flex-wrap:wrap;gap:6px}
+.chat-act{padding:8px 12px;border-radius:999px;font-size:13px;line-height:1.3;text-align:left;color:#dfe3ee;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);transition:border-color .3s,background .3s}
+.chat-act:hover,.chat-act:focus-visible{border-color:rgb(from var(--vibe-a) r g b / .55);background:rgba(255,255,255,.08);outline:none}
+.chat-ask{display:flex;gap:8px}
+.chat input:not(.hp),.chat textarea{width:100%;min-width:0;padding:11px 13px;border-radius:13px;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.chat textarea{min-height:84px;resize:vertical}
+.chat input:focus,.chat textarea:focus{outline:none;border-color:rgb(from var(--vibe-a) r g b / .6)}
+.chat-send{flex:none;width:46px;border-radius:13px;display:grid;place-items:center;color:#0b1020;background:#eef1ff}
+.chat-send svg{width:17px;height:17px}
+.chat-hand{display:grid;gap:8px}
+.chat-hand label{font-size:12.5px;color:var(--muted);display:grid;gap:4px}
+.chat-note{margin-top:10px;font-size:12px;line-height:1.45;color:var(--dim)}
+.chat-note a{color:var(--muted);text-decoration:underline}
+.chat-err{font-size:13px;color:#fda4af}
+.chat [hidden]{display:none}
+@media (max-width:640px){
+  .quiz-fab.chat-fab{bottom:70px}
+  .quiz.chat{bottom:12px}
+}
+
 /* ================= VOLUME SLIDER ================= */
 .snd-wrap{display:flex;align-items:center;gap:6px}
 .vol{-webkit-appearance:none;appearance:none;width:64px;height:20px;background:transparent;cursor:pointer;--val:50%;transition:opacity .4s var(--ease)}
@@ -843,6 +890,13 @@ html.mobile .glass,html.mobile .btn,html.mobile dialog.case-modal,html.mobile di
 html.mobile body{overflow-x:hidden;overflow-x:clip}
 html.mobile main,html.mobile footer{max-width:100%;overflow-x:hidden;overflow-x:clip}
 html.mobile img,html.mobile video,html.mobile canvas{max-width:100%}
+/* phones: the light beams stand still — moving large blurred layers over the live vortex is constant GPU work */
+/* floating panels are read over the page text: solid on phones (no blur there) and almost solid elsewhere */
+.quiz.glass{background:rgba(9,9,14,.94)}
+html.mobile .quiz.glass{background:#0a0a10}
+/* without blur the page text showed through the floating header */
+html.mobile .header.scrolled .header-in{background:rgba(8,8,12,.95)}
+html.mobile .beams i{animation:none;opacity:.34;will-change:auto}
 html.mobile #cosmos,html.mobile #dust{width:100%;max-width:100%}
 
 /* ================= HEALTH ================= */
@@ -926,7 +980,8 @@ html.vibe-switching .grad,html.vibe-switching .lg-acc{opacity:.5}
 html:not([lang="ru"]) .pill-en{display:none}
 /* the header row never wraps; between tablet and wide desktop the hero CTA stands in for the header one */
 .header .h-right .btn,.nav>*{white-space:nowrap}
-@media (max-width:1180px){.header .btn{display:none}}
+@media (max-width:1210px){.header .btn{display:none}}
+@media (min-width:901px) and (max-width:1000px){.logo .lg-the,.logo .lg-web{display:none}}
 html:not([lang="ru"]) .btn{height:auto;min-height:var(--h);padding-block:8px;white-space:normal;text-align:center;line-height:1.2}
 /* long words wrap inside their box; no automatic hyphenation: the browser fetches hyphenation dictionaries
    per language on demand and re-breaks every paragraph when one arrives — that reflow is what made text jump mid-scroll */
@@ -1510,6 +1565,8 @@ html:is([lang="zh"],[lang="ja"]) :is(h1,.h2,h3,p,li){word-break:normal;line-brea
       <button type="button" class="legal-link" data-legal="terms" data-i18n="terms_link">Условия работы</button>
       <span aria-hidden="true">·</span>
       <button type="button" class="legal-link" data-legal="privacy" data-i18n="privacy_link">Политика конфиденциальности</button>
+      <span aria-hidden="true">·</span>
+      <a class="legal-link" href="datenschutz.html#ru" data-privacy-page target="_blank" rel="noopener noreferrer">Datenschutz (DSGVO)</a>
     </div>
   </div>
 </footer>
@@ -1551,8 +1608,10 @@ html:is([lang="zh"],[lang="ja"]) :is(h1,.h2,h3,p,li){word-break:normal;line-brea
       <li data-i18n-html="privacy_4"><b>Третьи лица.</b> Данные не&nbsp;продаются, не&nbsp;публикуются и&nbsp;не&nbsp;передаются третьим лицам, кроме случаев, прямо предусмотренных законом.</li>
       <li data-i18n-html="privacy_5"><b>Сколько хранятся.</b> Не&nbsp;дольше 12 месяцев с&nbsp;последнего контакта или до&nbsp;вашей просьбы об&nbsp;удалении.</li>
       <li data-i18n-html="privacy_6"><b>Ваши права.</b> Вы&nbsp;можете попросить показать, исправить или удалить ваши данные — достаточно написать в&nbsp;Telegram.</li>
-      <li data-i18n-html="privacy_7"><b>Cookies и&nbsp;аналитика.</b> Сайт не&nbsp;использует рекламные cookies и&nbsp;трекеры. В&nbsp;браузере сохраняются только ваши настройки (звук, громкость) и&nbsp;отметки о&nbsp;времени отправки заявок для защиты от&nbsp;спама. Шрифты загружаются с&nbsp;Google Fonts, поэтому Google видит ваш IP-адрес при загрузке страницы.</li>
+      <li data-i18n-html="privacy_7"><b>Cookies и&nbsp;аналитика.</b> Сайт не&nbsp;использует рекламные cookies и&nbsp;трекеры. В&nbsp;браузере сохраняются только ваши настройки (звук, громкость) и&nbsp;отметки о&nbsp;времени отправки заявок для защиты от&nbsp;спама.</li>
+      <li data-i18n-html="privacy_8"><b>Ассистент.</b> На частые вопросы он отвечает автоматически прямо в&nbsp;вашем браузере: ничего не&nbsp;отправляется и&nbsp;не&nbsp;сохраняется. Только если вы передаёте сложный вопрос владельцу, ваши имя, контакт и&nbsp;вопрос уходят в&nbsp;его Telegram.</li>
     </ol>
+    <p class="legal-note"><a href="datenschutz.html#ru" data-privacy-page target="_blank" rel="noopener noreferrer" style="text-decoration:underline" data-i18n="privacy_full">Полная политика конфиденциальности (DSGVO)</a></p>
     <div class="legal-foot"><button class="btn btn-primary btn-sm legal-ok" type="button" data-i18n="ok">Понятно</button></div>
   </div>
 </dialog>
@@ -1607,6 +1666,33 @@ html:is([lang="zh"],[lang="ja"]) :is(h1,.h2,h3,p,li){word-break:normal;line-brea
       </div>
     </article>
   </div>
+</div>
+
+<!-- ================= ASSISTANT ================= -->
+<button class="quiz-fab chat-fab glass" id="chatFab" type="button" aria-expanded="false" aria-controls="chat" aria-label="Задать вопрос" data-i18n-attr="aria-label:as_fab">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/></svg>
+  <span data-i18n="as_fab">Задать вопрос</span>
+</button>
+<div class="quiz chat glass" id="chat" role="dialog" aria-label="Ассистент сайта" data-i18n-attr="aria-label:as_title">
+  <div class="quiz-head">
+    <b data-i18n="as_title">Ассистент сайта</b>
+    <button class="quiz-x" id="chatX" type="button" style="margin-left:auto" aria-label="Закрыть" data-i18n-attr="aria-label:close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+  <form class="chat-ask" id="chatAsk" novalidate>
+    <input id="chatInput" type="text" maxlength="400" autocomplete="off" placeholder="Ваш вопрос…" aria-label="Ваш вопрос…" data-i18n-attr="placeholder:as_ph;aria-label:as_ph">
+    <button class="chat-send" type="submit" aria-label="Отправить" data-i18n-attr="aria-label:as_send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <form class="chat-hand" id="chatHand" novalidate hidden>
+    <label><span data-i18n="as_name">Имя или ник</span><input name="who" type="text" maxlength="60" autocomplete="name"></label>
+    <label><span data-i18n="as_cont">Контакт: @username, телефон или e-mail</span><input name="contact" type="text" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label><span data-i18n="as_sum">Суть вопроса</span><textarea name="about" maxlength="1500"></textarea></label>
+    <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="chat-err" id="chatErr" role="alert" hidden></p>
+    <button class="btn btn-primary" type="submit" data-i18n="as_go">Отправить владельцу</button>
+    <button class="quiz-back" id="chatBack" type="button" data-i18n="as_back">Назад к вопросам</button>
+  </form>
+  <p class="chat-note"><span data-i18n="as_warn">Не отправляйте пароли, данные карт и другую чувствительную информацию.</span> <a href="datenschutz.html#ru" data-privacy-page target="_blank" rel="noopener noreferrer" data-i18n="privacy_link">Политика конфиденциальности</a></p>
 </div>
 
 <!-- ================= QUIZ ================= -->
@@ -1725,7 +1811,7 @@ en: {
   privacy_4: `<b>Third parties.</b> Data is not sold, published or shared with third parties, except where directly required by law.`,
   privacy_5: `<b>Retention.</b> No longer than 12 months after the last contact, or until you ask for deletion.`,
   privacy_6: `<b>Your rights.</b> You can ask to see, correct or delete your data — just send a message on Telegram.`,
-  privacy_7: `<b>Cookies and analytics.</b> No advertising cookies or trackers. Your browser stores only your settings (sound, volume, language, currency) and request timestamps for spam protection. Fonts load from Google Fonts, so Google sees your IP address when the page loads.`,
+  privacy_7: `<b>Cookies and analytics.</b> No advertising cookies or trackers. Your browser stores only your settings (sound, volume, language, currency) and request timestamps for spam protection.`,
   err_name: "Enter your name (at least 2 characters)", err_contact: "Enter an @username, t.me link, phone or e-mail", err_msg: "Describe the task in at least one sentence", sending: "Sending… ",
   e_nc: "Sending requests isn't connected yet. Message me directly on {tg}.", e_thr: "A request was sent recently. Wait a minute or message me on {tg}.",
   e_fast: "One moment… please try sending again.", e_busy: "Sending your previous request…", e_gen: "Couldn't send — check your connection and try again, or message me on {tg}.",
@@ -1789,7 +1875,7 @@ de: {
   privacy_4: `<b>Dritte.</b> Daten werden weder verkauft, veröffentlicht noch an Dritte weitergegeben, außer wenn das Gesetz es ausdrücklich verlangt.`,
   privacy_5: `<b>Speicherdauer.</b> Höchstens 12 Monate nach dem letzten Kontakt oder bis zu Ihrer Löschanfrage.`,
   privacy_6: `<b>Ihre Rechte.</b> Sie können Auskunft, Berichtigung oder Löschung verlangen – eine Nachricht auf Telegram genügt.`,
-  privacy_7: `<b>Cookies und Analyse.</b> Keine Werbe-Cookies oder Tracker. Im Browser gespeichert werden nur Ihre Einstellungen (Ton, Lautstärke, Sprache, Währung) und Zeitstempel von Anfragen zum Spamschutz. Schriften kommen von Google Fonts, daher sieht Google Ihre IP-Adresse beim Laden der Seite.`,
+  privacy_7: `<b>Cookies und Analyse.</b> Keine Werbe-Cookies oder Tracker. Im Browser gespeichert werden nur Ihre Einstellungen (Ton, Lautstärke, Sprache, Währung) und Zeitstempel von Anfragen zum Spamschutz.`,
   err_name: "Bitte Namen angeben (mind. 2 Zeichen)", err_contact: "@username, t.me-Link, Telefon oder E-Mail angeben", err_msg: "Beschreiben Sie die Aufgabe in mindestens einem Satz", sending: "Wird gesendet… ",
   e_nc: "Der Versand ist noch nicht eingerichtet. Schreiben Sie mir direkt auf {tg}.", e_thr: "Gerade wurde schon eine Anfrage gesendet. Bitte kurz warten oder auf {tg} schreiben.",
   e_fast: "Einen Moment… bitte erneut senden.", e_busy: "Vorherige Anfrage wird gesendet…", e_gen: "Senden fehlgeschlagen – Verbindung prüfen und erneut versuchen oder auf {tg} schreiben.",
@@ -1853,7 +1939,7 @@ es: {
   privacy_4: `<b>Terceros.</b> Los datos no se venden, publican ni ceden a terceros, salvo cuando la ley lo exige expresamente.`,
   privacy_5: `<b>Conservación.</b> Como máximo 12 meses desde el último contacto o hasta que pidas su eliminación.`,
   privacy_6: `<b>Tus derechos.</b> Puedes pedir ver, corregir o borrar tus datos: basta con escribir por Telegram.`,
-  privacy_7: `<b>Cookies y analítica.</b> Sin cookies publicitarias ni rastreadores. Tu navegador solo guarda tus ajustes (sonido, volumen, idioma, moneda) y las horas de envío para proteger contra spam. Las fuentes se cargan desde Google Fonts, por lo que Google ve tu IP al cargar la página.`,
+  privacy_7: `<b>Cookies y analítica.</b> Sin cookies publicitarias ni rastreadores. Tu navegador solo guarda tus ajustes (sonido, volumen, idioma, moneda) y las horas de envío para proteger contra spam.`,
   err_name: "Indica tu nombre (mínimo 2 caracteres)", err_contact: "Indica un @usuario, enlace t.me, teléfono o e-mail", err_msg: "Describe la tarea en al menos una frase", sending: "Enviando… ",
   e_nc: "El envío aún no está conectado. Escríbeme directamente por {tg}.", e_thr: "Ya enviaste una solicitud hace poco. Espera un minuto o escríbeme por {tg}.",
   e_fast: "Un momento… intenta enviarlo de nuevo.", e_busy: "Enviando la solicitud anterior…", e_gen: "No se pudo enviar: revisa tu conexión e inténtalo de nuevo o escríbeme por {tg}.",
@@ -1917,7 +2003,7 @@ fr: {
   privacy_4: `<b>Tiers.</b> Les données ne sont ni vendues, ni publiées, ni transmises à des tiers, sauf obligation légale expresse.`,
   privacy_5: `<b>Conservation.</b> 12 mois maximum après le dernier contact, ou jusqu'à votre demande de suppression.`,
   privacy_6: `<b>Vos droits.</b> Vous pouvez demander l'accès, la rectification ou la suppression de vos données — un message sur Telegram suffit.`,
-  privacy_7: `<b>Cookies et statistiques.</b> Ni cookies publicitaires ni traceurs. Votre navigateur conserve seulement vos réglages (son, volume, langue, devise) et l'heure des envois pour la protection anti-spam. Les polices viennent de Google Fonts : Google voit donc votre adresse IP au chargement de la page.`,
+  privacy_7: `<b>Cookies et statistiques.</b> Ni cookies publicitaires ni traceurs. Votre navigateur conserve seulement vos réglages (son, volume, langue, devise) et l'heure des envois pour la protection anti-spam.`,
   err_name: "Indiquez votre nom (2 caractères minimum)", err_contact: "Indiquez un @username, un lien t.me, un téléphone ou un e-mail", err_msg: "Décrivez le besoin en une phrase au moins", sending: "Envoi… ",
   e_nc: "L'envoi n'est pas encore activé. Écrivez-moi directement sur {tg}.", e_thr: "Une demande vient d'être envoyée. Patientez une minute ou écrivez-moi sur {tg}.",
   e_fast: "Un instant… réessayez d'envoyer.", e_busy: "Envoi de la demande précédente…", e_gen: "Échec de l'envoi — vérifiez votre connexion et réessayez, ou écrivez-moi sur {tg}.",
@@ -1981,7 +2067,7 @@ pt: {
   privacy_4: `<b>Terceiros.</b> Os dados não são vendidos, publicados nem compartilhados com terceiros, salvo quando a lei exigir expressamente.`,
   privacy_5: `<b>Retenção.</b> No máximo 12 meses após o último contato ou até você pedir a exclusão.`,
   privacy_6: `<b>Seus direitos.</b> Você pode pedir para ver, corrigir ou excluir seus dados — basta escrever no Telegram.`,
-  privacy_7: `<b>Cookies e análise.</b> Sem cookies de publicidade nem rastreadores. O navegador guarda só suas preferências (som, volume, idioma, moeda) e os horários de envio para proteção contra spam. As fontes vêm do Google Fonts, então o Google vê seu IP ao carregar a página.`,
+  privacy_7: `<b>Cookies e análise.</b> Sem cookies de publicidade nem rastreadores. O navegador guarda só suas preferências (som, volume, idioma, moeda) e os horários de envio para proteção contra spam.`,
   err_name: "Informe seu nome (mínimo 2 caracteres)", err_contact: "Informe um @usuário, link t.me, telefone ou e-mail", err_msg: "Descreva a tarefa em pelo menos uma frase", sending: "Enviando… ",
   e_nc: "O envio ainda não está conectado. Fale comigo direto no {tg}.", e_thr: "Um pedido foi enviado há pouco. Aguarde um minuto ou fale comigo no {tg}.",
   e_fast: "Um instante… tente enviar de novo.", e_busy: "Enviando o pedido anterior…", e_gen: "Não foi possível enviar — verifique a conexão e tente de novo ou fale comigo no {tg}.",
@@ -2045,7 +2131,7 @@ zh: {
   privacy_4: `<b>第三方。</b>除法律明确要求外，数据不会被出售、公开或提供给第三方。`,
   privacy_5: `<b>保存期限。</b>自最后一次联系起最长 12 个月，或直到您要求删除。`,
   privacy_6: `<b>您的权利。</b>您可以要求查看、更正或删除您的数据——在 Telegram 上发消息即可。`,
-  privacy_7: `<b>Cookie 与统计。</b>本站不使用广告 Cookie 或追踪器。浏览器中仅保存您的设置（声音、音量、语言、货币）以及用于防垃圾信息的提交时间。字体从 Google Fonts 加载，因此页面加载时 Google 会获知您的 IP 地址。`,
+  privacy_7: `<b>Cookie 与统计。</b>本站不使用广告 Cookie 或追踪器。浏览器中仅保存您的设置（声音、音量、语言、货币）以及用于防垃圾信息的提交时间。`,
   err_name: "请填写姓名（至少 2 个字符）", err_contact: "请填写 @用户名、t.me 链接、电话或邮箱", err_msg: "请至少用一句话描述需求", sending: "发送中… ",
   e_nc: "提交功能尚未接通，请直接在 {tg} 联系我。", e_thr: "刚刚已提交过。请稍等一分钟，或在 {tg} 联系我。",
   e_fast: "请稍候……再试一次。", e_busy: "正在发送上一条…", e_gen: "发送失败——请检查网络后重试，或在 {tg} 联系我。",
@@ -2109,7 +2195,7 @@ ja: {
   privacy_4: `<b>第三者提供。</b>法令で明確に求められる場合を除き、データの販売・公開・第三者提供は行いません。`,
   privacy_5: `<b>保存期間。</b>最後のご連絡から最長12か月、または削除のご依頼まで。`,
   privacy_6: `<b>お客様の権利。</b>データの開示・訂正・削除をご依頼いただけます。Telegramでメッセージをお送りください。`,
-  privacy_7: `<b>Cookieと解析。</b>広告用Cookieやトラッカーは使用しません。ブラウザに保存されるのは設定（サウンド、音量、言語、通貨）とスパム対策用の送信時刻のみです。フォントはGoogle Fontsから読み込むため、ページ表示時にGoogleがIPアドレスを取得します。`,
+  privacy_7: `<b>Cookieと解析。</b>広告用Cookieやトラッカーは使用しません。ブラウザに保存されるのは設定（サウンド、音量、言語、通貨）とスパム対策用の送信時刻のみです。`,
   err_name: "お名前を入力してください（2文字以上）", err_contact: "@ユーザー名、t.meリンク、電話番号、メールのいずれかを入力してください", err_msg: "内容を一文以上でご記入ください", sending: "送信中… ",
   e_nc: "送信機能はまだ準備中です。{tg}で直接ご連絡ください。", e_thr: "少し前に送信済みです。1分ほど待つか、{tg}でご連絡ください。",
   e_fast: "少々お待ちください…もう一度送信してください。", e_busy: "前の送信を処理中…", e_gen: "送信できませんでした。接続を確認して再試行するか、{tg}でご連絡ください。",
@@ -2173,7 +2259,7 @@ ko: {
   privacy_4: `<b>제3자 제공.</b> 법률이 명시적으로 요구하는 경우를 제외하고 데이터를 판매, 공개하거나 제3자에게 제공하지 않습니다.`,
   privacy_5: `<b>보관 기간.</b> 마지막 연락 후 최대 12개월 또는 삭제 요청 시까지.`,
   privacy_6: `<b>이용자의 권리.</b> 데이터 열람, 정정, 삭제를 요청할 수 있습니다 — 텔레그램으로 메시지를 보내주세요.`,
-  privacy_7: `<b>쿠키와 분석.</b> 광고 쿠키나 추적기를 사용하지 않습니다. 브라우저에는 설정(사운드, 볼륨, 언어, 통화)과 스팸 방지를 위한 전송 시각만 저장됩니다. 폰트는 Google Fonts에서 불러오므로 페이지 로딩 시 Google이 IP 주소를 확인할 수 있습니다.`,
+  privacy_7: `<b>쿠키와 분석.</b> 광고 쿠키나 추적기를 사용하지 않습니다. 브라우저에는 설정(사운드, 볼륨, 언어, 통화)과 스팸 방지를 위한 전송 시각만 저장됩니다.`,
   err_name: "이름을 입력하세요 (2자 이상)", err_contact: "@사용자명, t.me 링크, 전화번호 또는 이메일을 입력하세요", err_msg: "과제를 한 문장 이상 적어주세요", sending: "전송 중… ",
   e_nc: "전송 기능이 아직 연결되지 않았습니다. {tg}로 직접 연락해 주세요.", e_thr: "방금 문의를 보내셨습니다. 1분 후 다시 시도하거나 {tg}로 연락해 주세요.",
   e_fast: "잠시만요… 다시 보내주세요.", e_busy: "이전 문의 전송 중…", e_gen: "전송에 실패했습니다. 연결을 확인하고 다시 시도하거나 {tg}로 연락해 주세요.",
@@ -2237,7 +2323,7 @@ tr: {
   privacy_4: `<b>Üçüncü kişiler.</b> Kanunun açıkça gerektirdiği durumlar dışında veriler satılmaz, yayımlanmaz ve üçüncü kişilerle paylaşılmaz.`,
   privacy_5: `<b>Saklama süresi.</b> Son iletişimden itibaren en fazla 12 ay veya silme talebinize kadar.`,
   privacy_6: `<b>Haklarınız.</b> Verilerinizi görmeyi, düzeltmeyi veya silmeyi talep edebilirsiniz — Telegram'dan yazmanız yeterli.`,
-  privacy_7: `<b>Çerezler ve analiz.</b> Reklam çerezi veya izleyici kullanılmaz. Tarayıcıda yalnızca ayarlarınız (ses, ses düzeyi, dil, para birimi) ve spam koruması için gönderim zamanları saklanır. Fontlar Google Fonts'tan yüklenir; bu nedenle sayfa yüklenirken Google IP adresinizi görür.`,
+  privacy_7: `<b>Çerezler ve analiz.</b> Reklam çerezi veya izleyici kullanılmaz. Tarayıcıda yalnızca ayarlarınız (ses, ses düzeyi, dil, para birimi) ve spam koruması için gönderim zamanları saklanır.`,
   err_name: "Adınızı girin (en az 2 karakter)", err_contact: "@kullanıcıadı, t.me bağlantısı, telefon veya e-posta girin", err_msg: "Görevi en az bir cümleyle anlatın", sending: "Gönderiliyor… ",
   e_nc: "Gönderim henüz bağlanmadı. Bana doğrudan {tg} üzerinden yazın.", e_thr: "Kısa süre önce talep gönderildi. Bir dakika bekleyin veya {tg} üzerinden yazın.",
   e_fast: "Bir saniye… lütfen tekrar gönderin.", e_busy: "Önceki talep gönderiliyor…", e_gen: "Gönderilemedi — bağlantınızı kontrol edip tekrar deneyin veya {tg} üzerinden yazın.",
@@ -2310,6 +2396,30 @@ for (const [l, v] of Object.entries(I18N_HV)) v.forEach((s, i) => { I18N_DICT[l]
 /* everything else, one row per key: [EN, DE, ES, FR, PT, ZH, JA, KO, TR] — I18N.audit() reports any gap */
 const I18N_ORDER = ["en", "de", "es", "fr", "pt", "zh", "ja", "ko", "tr"];
 const I18N_ROWS = {
+  // assistant
+  as_fab: ["Ask a question", "Frage stellen", "Hacer una pregunta", "Poser une question", "Fazer uma pergunta", "提问", "質問する", "질문하기", "Soru sor"],
+  as_title: ["Site assistant", "Website-Assistent", "Asistente del sitio", "Assistant du site", "Assistente do site", "网站助手", "サイトアシスタント", "사이트 도우미", "Site asistanı"],
+  as_hi: ["Hello! I'm an automated assistant: I answer common questions using the information on this site and pass complex ones to the owner.", "Guten Tag! Ich bin ein automatischer Assistent: Häufige Fragen beantworte ich mit den Angaben dieser Website, schwierige leite ich an den Inhaber weiter.", "¡Hola! Soy un asistente automático: respondo a preguntas frecuentes con la información de este sitio y paso las complejas al propietario.", "Bonjour ! Je suis un assistant automatique : je réponds aux questions fréquentes avec les informations du site et je transmets les plus complexes au propriétaire.", "Olá! Sou um assistente automático: respondo a perguntas frequentes com as informações do site e encaminho as complexas ao proprietário.", "您好！我是自动助手：根据本站信息回答常见问题，复杂问题会转给站长。", "こんにちは！自動アシスタントです。よくある質問にはサイトの情報でお答えし、複雑なご質問は運営者におつなぎします。", "안녕하세요! 자동 도우미입니다. 자주 묻는 질문은 사이트 정보로 답하고, 복잡한 질문은 운영자에게 전달합니다.", "Merhaba! Ben otomatik bir asistanım: sık sorulan soruları sitedeki bilgilerle yanıtlar, karmaşık olanları site sahibine iletirim."],
+  as_ph: ["Your question…", "Ihre Frage…", "Tu pregunta…", "Votre question…", "Sua pergunta…", "您的问题…", "ご質問…", "질문을 입력하세요…", "Sorunuz…"],
+  as_send: ["Send", "Senden", "Enviar", "Envoyer", "Enviar", "发送", "送信", "보내기", "Gönder"],
+  as_warn: ["Please don't send passwords, card details or other sensitive information.", "Bitte keine Passwörter, Kartendaten oder andere sensible Informationen senden.", "No envíes contraseñas, datos de tarjetas ni otra información sensible.", "N'envoyez pas de mots de passe, de données de carte ni d'autres informations sensibles.", "Não envie senhas, dados de cartão nem outras informações sensíveis.", "请勿发送密码、银行卡信息或其他敏感信息。", "パスワードやカード情報などの機密情報は送信しないでください。", "비밀번호, 카드 정보 등 민감한 정보는 보내지 마세요.", "Lütfen şifre, kart bilgisi veya başka hassas bilgi göndermeyin."],
+  as_q_price: ["How much does it cost?", "Was kostet das?", "¿Cuánto cuesta?", "Combien ça coûte ?", "Quanto custa?", "费用是多少？", "費用はいくらですか？", "비용은 얼마인가요?", "Fiyatı ne kadar?"],
+  as_price: ["The exact price depends on the task: it is agreed after a short brief and fixed in the contract. A rough guide takes a minute in the quiz.", "Der genaue Preis hängt von der Aufgabe ab: Er wird nach einem kurzen Briefing vereinbart und im Vertrag festgehalten. Einen Richtwert liefert das Quiz in einer Minute.", "El precio exacto depende de la tarea: se acuerda tras un breve briefing y se fija en el contrato. El cuestionario da una orientación en un minuto.", "Le prix exact dépend du projet : il est convenu après un court brief et fixé dans le contrat. Le quiz donne une estimation en une minute.", "O preço exato depende da tarefa: é combinado após um breve briefing e fixado em contrato. O questionário dá uma estimativa em um minuto.", "具体价格取决于需求：简短沟通后确定，并写入合同。通过小测验一分钟即可了解参考价格。", "正確な料金は内容によって異なり、簡単なヒアリング後に決定し契約書に明記します。目安は簡単な質問で1分でわかります。", "정확한 가격은 작업에 따라 다르며, 간단한 상담 후 정해 계약서에 명시합니다. 대략적인 금액은 퀴즈로 1분이면 확인할 수 있습니다.", "Kesin fiyat işe göre değişir: kısa bir görüşmeden sonra belirlenir ve sözleşmeye yazılır. Testle bir dakikada yaklaşık tutarı görebilirsiniz."],
+  as_quiz: ["Get an estimate", "Richtwert berechnen", "Obtener una estimación", "Obtenir une estimation", "Obter estimativa", "获取参考价格", "目安を見る", "예상 금액 보기", "Tahmini tutarı gör"],
+  as_work: ["The finished project is in the Work section: you can open the live site and read the case study.", "Das fertige Projekt finden Sie im Abschnitt „Arbeiten“: Live-Website und Fallstudie.", "El proyecto terminado está en la sección de trabajos: puedes abrir el sitio y leer el caso.", "Le projet réalisé se trouve dans la section Projets : site en ligne et étude de cas.", "O projeto pronto está na seção de trabalhos: abra o site e leia o estudo de caso.", "已完成的项目在作品部分：可以打开网站并查看案例说明。", "完成したプロジェクトは実績セクションにあります。公開サイトと事例をご覧ください。", "완성된 프로젝트는 작업 섹션에 있습니다. 실제 사이트와 사례를 볼 수 있습니다.", "Tamamlanan proje çalışmalar bölümünde: canlı siteyi açabilir, örnek çalışmayı okuyabilirsiniz."],
+  as_look: ["Show projects", "Projekte ansehen", "Ver proyectos", "Voir les projets", "Ver projetos", "查看项目", "実績を見る", "프로젝트 보기", "Projeleri göster"],
+  as_no: ["This one is better answered by the owner personally, so I won't guess. Shall I pass your question on?", "Das beantwortet am besten der Inhaber persönlich – ich möchte nicht raten. Soll ich Ihre Frage weiterleiten?", "Es mejor que responda el propietario en persona; no quiero adivinar. ¿Le paso tu pregunta?", "Le propriétaire répondra mieux lui-même ; je préfère ne pas deviner. Je lui transmets votre question ?", "É melhor o proprietário responder pessoalmente; prefiro não adivinhar. Encaminho sua pergunta?", "这个问题由站长亲自回答更合适，我不想猜测。要转交您的问题吗？", "このご質問は運営者が直接お答えするのが確実です。おつなぎしましょうか？", "이 질문은 운영자가 직접 답하는 것이 좋습니다. 전달해 드릴까요?", "Bunu site sahibinin yanıtlaması daha doğru; tahmin yürütmek istemem. Sorunuzu ileteyim mi?"],
+  as_pass: ["Ask the owner", "Inhaber fragen", "Preguntar al propietario", "Demander au propriétaire", "Perguntar ao proprietário", "询问站长", "運営者に質問", "운영자에게 질문", "Site sahibine sor"],
+  as_sens: ["This looks like payment or secret data, so I didn't keep or send it. Please write without it.", "Das sieht nach Zahlungs- oder Geheimdaten aus. Ich habe nichts gespeichert oder gesendet. Bitte schreiben Sie ohne diese Daten.", "Parecen datos de pago o secretos: no los he guardado ni enviado. Escribe sin ellos, por favor.", "Cela ressemble à des données de paiement ou secrètes : je n'ai rien conservé ni envoyé. Écrivez sans ces données, s'il vous plaît.", "Parecem dados de pagamento ou secretos: não guardei nem enviei. Escreva sem eles, por favor.", "这看起来像支付或机密信息，我没有保存也没有发送。请去掉后再写。", "支払い情報や機密情報のようなので、保存も送信もしていません。除いてお書きください。", "결제 또는 비밀 정보로 보여 저장하거나 보내지 않았습니다. 해당 정보 없이 작성해 주세요.", "Bu, ödeme bilgisi veya gizli veri gibi görünüyor; kaydetmedim ve göndermedim. Lütfen bunlar olmadan yazın."],
+  as_name: ["Name or nickname", "Name oder Nickname", "Nombre o apodo", "Nom ou pseudo", "Nome ou apelido", "姓名或昵称", "お名前またはニックネーム", "이름 또는 닉네임", "Ad veya takma ad"],
+  as_cont: ["Contact: @username, phone or e-mail", "Kontakt: @username, Telefon oder E-Mail", "Contacto: @usuario, teléfono o e-mail", "Contact : @pseudo, téléphone ou e-mail", "Contato: @usuário, telefone ou e-mail", "联系方式：@用户名、电话或邮箱", "連絡先：@ユーザー名、電話、メール", "연락처: @사용자명, 전화 또는 이메일", "İletişim: @kullanıcı, telefon veya e-posta"],
+  as_sum: ["Your question in short", "Ihre Frage in Kürze", "Tu pregunta en breve", "Votre question en bref", "Sua pergunta em resumo", "简要说明问题", "ご質問の要点", "질문 요약", "Kısaca sorunuz"],
+  as_go: ["Send to the owner", "An den Inhaber senden", "Enviar al propietario", "Envoyer au propriétaire", "Enviar ao proprietário", "发送给站长", "運営者に送信", "운영자에게 보내기", "Site sahibine gönder"],
+  as_back: ["Back to questions", "Zurück zu den Fragen", "Volver a las preguntas", "Retour aux questions", "Voltar às perguntas", "返回提问", "質問に戻る", "질문으로 돌아가기", "Sorulara dön"],
+  as_ok: ["Passed on. The owner will reply to you personally. You can also write directly: <a href=\"https://t.me/TheSparWeb\" target=\"_blank\" rel=\"noopener noreferrer\">@TheSparWeb</a>", "Weitergeleitet. Der Inhaber antwortet Ihnen persönlich. Sie können auch direkt schreiben: <a href=\"https://t.me/TheSparWeb\" target=\"_blank\" rel=\"noopener noreferrer\">@TheSparWeb</a>", "Enviado. El propietario te responderá en persona. También puedes escribir directamente: <a href=\"https://t.me/TheSparWeb\" target=\"_blank\" rel=\"noopener noreferrer\">@TheSparWeb</a>", "Transmis. Le propriétaire vous répondra personnellement. Vous pouvez aussi écrire directement : <a href=\"https://t.me/TheSparWeb\" target=\"_blank\" rel=\"noopener noreferrer\">@TheSparWeb</a>", "Encaminhado. O proprietário responderá pessoalmente. Você também pode escrever direto: <a href=\"https://t.me/TheSparWeb\" target=\"_blank\" rel=\"noopener noreferrer\">@TheSparWeb</a>", "已转交，站长会亲自回复您。也可以直接联系：<a href=\"https://t.me/TheSparWeb\" target=\"_blank\" rel=\"noopener noreferrer\">@TheSparWeb</a>", "お伝えしました。運営者が直接お返事します。直接のご連絡はこちら：<a href=\"https://t.me/TheSparWeb\" target=\"_blank\" rel=\"noopener noreferrer\">@TheSparWeb</a>", "전달했습니다. 운영자가 직접 답변드립니다. 바로 문의하기: <a href=\"https://t.me/TheSparWeb\" target=\"_blank\" rel=\"noopener noreferrer\">@TheSparWeb</a>", "İletildi. Site sahibi size bizzat yanıt verecek. Doğrudan da yazabilirsiniz: <a href=\"https://t.me/TheSparWeb\" target=\"_blank\" rel=\"noopener noreferrer\">@TheSparWeb</a>"],
+  as_err: ["Please fill in your name, a valid contact and the question (at least 10 characters).", "Bitte Namen, gültigen Kontakt und Frage (mindestens 10 Zeichen) angeben.", "Indica tu nombre, un contacto válido y la pregunta (mínimo 10 caracteres).", "Indiquez votre nom, un contact valide et la question (10 caractères minimum).", "Informe nome, contato válido e a pergunta (mínimo de 10 caracteres).", "请填写姓名、有效联系方式和问题（至少10个字符）。", "お名前、有効な連絡先、ご質問（10文字以上）を入力してください。", "이름, 올바른 연락처, 질문(10자 이상)을 입력해 주세요.", "Lütfen adınızı, geçerli bir iletişim bilgisini ve soruyu (en az 10 karakter) yazın."],
+  privacy_8: ["<b>Assistant.</b> Common questions are answered automatically in your browser; nothing is sent or stored. Only if you pass a complex question to the owner do your name, contact and question go to their Telegram.", "<b>Assistent.</b> Häufige Fragen werden automatisch in Ihrem Browser beantwortet; nichts wird gesendet oder gespeichert. Nur wenn Sie eine schwierige Frage weiterleiten, gehen Name, Kontakt und Frage an den Telegram-Account des Inhabers.", "<b>Asistente.</b> Las preguntas frecuentes se responden automáticamente en tu navegador; no se envía ni se guarda nada. Solo si pasas una pregunta compleja al propietario, tu nombre, contacto y pregunta llegan a su Telegram.", "<b>Assistant.</b> Les questions fréquentes reçoivent une réponse automatique dans votre navigateur ; rien n'est envoyé ni conservé. Si vous transmettez une question complexe, votre nom, contact et question arrivent sur le Telegram du propriétaire.", "<b>Assistente.</b> Perguntas frequentes são respondidas automaticamente no navegador; nada é enviado ou guardado. Só se você encaminhar uma pergunta complexa, nome, contato e pergunta vão para o Telegram do proprietário.", "<b>助手。</b>常见问题在您的浏览器中自动回答，不发送也不保存。只有当您转交复杂问题时，姓名、联系方式和问题才会发送到站长的 Telegram。", "<b>アシスタント。</b>よくある質問はブラウザ内で自動回答され、送信も保存もされません。複雑な質問を運営者に送る場合のみ、お名前・連絡先・質問が運営者のTelegramに届きます。", "<b>도우미.</b> 자주 묻는 질문은 브라우저에서 자동으로 답하며 전송하거나 저장하지 않습니다. 복잡한 질문을 전달할 때만 이름, 연락처, 질문이 운영자의 텔레그램으로 전송됩니다.", "<b>Asistan.</b> Sık sorulan sorular tarayıcınızda otomatik yanıtlanır; hiçbir şey gönderilmez veya saklanmaz. Yalnızca karmaşık bir soruyu ilettiğinizde adınız, iletişim bilginiz ve sorunuz site sahibinin Telegram'ına gider."],
+  privacy_full: ["Full privacy policy (GDPR)", "Vollständige Datenschutzerklärung (DSGVO)", "Política de privacidad completa (RGPD)", "Politique de confidentialité complète (RGPD)", "Política de privacidade completa (RGPD)", "完整隐私政策（GDPR）", "プライバシーポリシー全文（GDPR）", "개인정보 처리방침 전문 (GDPR)", "Gizlilik politikasının tamamı (GDPR)"],
   /* hero, stats */
   trust: ["Landing pages · company websites · service websites", "Landingpages · Firmenwebsites · Dienstleistungsseiten", "Landing pages · webs corporativas · webs de servicios", "Landing pages · sites d'entreprise · sites de services", "Landing pages · sites corporativos · sites de serviços", "落地页 · 企业网站 · 服务类网站", "LP · コーポレートサイト · サービスサイト", "랜딩 페이지 · 기업 사이트 · 서비스 사이트", "Açılış sayfaları · kurumsal siteler · hizmet siteleri"],
   hv10: ["0.8 s", "0,8 s", "0,8 s", "0,8 s", "0,8 s", "0.8 秒", "0.8 秒", "0.8초", "0,8 sn"],
@@ -2504,6 +2614,16 @@ for (const [key, row] of Object.entries(I18N_ROWS)) row.forEach((s, i) => { I18N
 
 /* Russian for strings that only exist in scripts (everything in the markup is read from the page itself) */
 Object.assign(I18N_DICT.ru, {
+  as_hi: "Здравствуйте! Я автоматический помощник: отвечаю на частые вопросы по информации с сайта, а сложные передаю владельцу.",
+  as_q_price: "Сколько это стоит?",
+  as_price: "Точная цена зависит от задачи: её считаем после короткого брифа и фиксируем в договоре. Ориентир за минуту покажет опросник.",
+  as_quiz: "Узнать ориентир", as_look: "Показать проекты",
+  as_work: "Готовый проект — в разделе работ: можно открыть живой сайт и прочитать разбор.",
+  as_no: "На это лучше ответит владелец лично, гадать не буду. Передать ему ваш вопрос?",
+  as_pass: "Спросить владельца",
+  as_sens: "Похоже, здесь платёжные или секретные данные. Я их не сохранил и не отправил. Напишите, пожалуйста, без них.",
+  as_ok: 'Передал. Владелец ответит вам лично. Можно написать и напрямую: <a href="https://t.me/TheSparWeb" target="_blank" rel="noopener noreferrer">@TheSparWeb</a>',
+  as_err: "Укажите имя, верный контакт и вопрос (не короче 10 символов).",
   safe_note: "Мои настоящие аккаунты в Telegram — только {a} и {b}. Если от моего имени пишут с любого другого аккаунта — это мошенники: не отвечайте и не переводите им деньги.",
   snd_on: "Включить звук", snd_off: "Выключить звук",
   pl1: "Инициализация ядра", pl2: "Калибровка гравитации", pl3: "Синхронизация звёздного поля", pl4: "Подготовка интерфейса",
@@ -2827,12 +2947,39 @@ const CASES = {
       document.documentElement.classList.add("loaded");
       $("#introBtn")?.focus({ preventScroll: true });
       setTimeout(() => { clearInterval(statusTimer); pre.remove(); }, 1200);
-      // once the launch panel has faded in (the vortex holds still behind it), build the sound in advance:
-      // the launch click then only resumes it instead of freezing the start of the launch burst
-      const idle = window.requestIdleCallback || (fn => setTimeout(fn, 0));
-      setTimeout(() => idle(() => window.ambient?.prewarm(), { timeout: 1500 }), 1800);
     });
+    // build the sound while the preloader still covers the page: nobody can click "launch" yet, so the click never
+    // has to wait for it (on a slow device creating it froze the first 0.3–0.6 s of the launch)
+    loaded.then(() => setTimeout(() => window.ambient?.prewarm(), 200));
   } else document.documentElement.classList.add("loaded");
+
+  /* below the fold: html.defer keeps these sections out of layout; they are let in one per idle moment, never during the
+     launch burst, and all at once as soon as the visitor scrolls or navigates */
+  const root = document.documentElement;
+  const below = $$("main > .section, footer");
+  const letIn = el => { if (!el.classList.contains("now")) { el.classList.add("now"); requestAnimationFrame(() => el.dispatchEvent(new Event("shown"))); } };
+  let quietUntil = 0;
+  if (root.classList.contains("defer")) {
+    const idle = window.requestIdleCallback || (fn => setTimeout(fn, 60));
+    const wake = ["wheel", "touchmove", "keydown", "click", "scroll"];
+    const finish = () => {
+      if (!root.classList.contains("defer")) return;
+      wake.forEach(n => removeEventListener(n, onWake, true));
+      below.forEach(letIn); root.classList.remove("defer"); below.forEach(el => el.classList.remove("now"));
+    };
+    // the launch screen itself has nothing to scroll: only interaction with the opened site counts
+    const onWake = () => { if (!root.classList.contains("intro-on")) finish(); };
+    wake.forEach(n => addEventListener(n, onWake, { capture: true, passive: true }));
+    const step = () => {
+      const wait = quietUntil - performance.now();
+      if (wait > 0) { setTimeout(step, wait); return; }
+      const next = below.find(el => !el.classList.contains("now"));
+      if (!next) { finish(); return; }
+      letIn(next);
+      setTimeout(() => idle(step, { timeout: 800 }), 80);
+    };
+    addEventListener("load", () => setTimeout(step, 700), { once: true });
+  }
 
   /* step 3: launch button → vortex forms + ambient + story dissolves → portfolio appears */
   if (intro) {
@@ -2843,6 +2990,7 @@ const CASES = {
     const launch = () => {
       if (launched || !ready) return;
       launched = true;
+      quietUntil = performance.now() + 3000;                     // the launch burst gets every frame
       window.cosmos?.launch();
       window.ambient?.start();
       intro.classList.add("launch");
@@ -2983,13 +3131,17 @@ const CASES = {
     // reserve the height of the tallest sphere (for the current language and width), so switching spheres —
     // by tab or from the quiz — never pushes the rest of the page up or down
     const shown = () => vibeTabs.find(t => t.getAttribute("aria-selected") === "true")?.dataset.vibe || "web";
+    const vibeSec = vibePanel.closest(".section");
+    const waiting = () => document.documentElement.classList.contains("defer") && !vibeSec.classList.contains("now");
     const refill = () => {
+      if (waiting()) { fill(shown()); return; }                  // measured as soon as the section is let in ("shown")
       vibePanel.style.minHeight = "";
       let tallest = 0;
       for (const key of Object.keys(VIBES)) { fill(key); tallest = Math.max(tallest, vibePanel.offsetHeight); }
       fill(shown());
       vibePanel.style.minHeight = tallest + "px";
     };
+    vibeSec.addEventListener("shown", () => { refill(); panelW = vibePanel.offsetWidth; });
     I18N.onChange(refill);
     // only width changes matter; phones fire "resize" for the address bar sliding during a scroll, and reading the
     // panel's size there would force a layout mid-scroll — so compare the (free) window width first, once per frame
@@ -2998,7 +3150,7 @@ const CASES = {
       if (innerWidth === winW || resizeQ) return;
       resizeQ = requestAnimationFrame(() => {
         resizeQ = 0; winW = innerWidth;
-        if (vibePanel.offsetWidth !== panelW) { panelW = vibePanel.offsetWidth; refill(); }
+        if (!waiting() && vibePanel.offsetWidth !== panelW) { panelW = vibePanel.offsetWidth; refill(); }
       });
     }, { passive: true });
     document.fonts?.ready.then(refill);           // web fonts change line breaks: measure once they are in
@@ -3023,7 +3175,7 @@ const CASES = {
         setTimeout(() => root.classList.remove("vibe-switching"), 30);   // …and fade back in
       }, reduce ? 0 : 320);
     };
-    refill(); panelW = vibePanel.offsetWidth; casesGrid?.setAttribute("data-vibe", "web");
+    refill(); if (!waiting()) panelW = vibePanel.offsetWidth; casesGrid?.setAttribute("data-vibe", "web");
     window.siteVibe = key => { if (VIBES[key] && document.documentElement.dataset.vibe !== key) setVibe(key); };
     vibeTabs.forEach((t, i) => {
       t.addEventListener("click", () => { if (t.getAttribute("aria-selected") !== "true") setVibe(t.dataset.vibe); });
@@ -3232,6 +3384,112 @@ const CASES = {
   }
 
 
+  /* ===== assistant: answers common questions with the site's own texts, hands everything else to the owner =====
+     No language model and no network: a question is matched against TOPICS right here in the browser, so it can't
+     invent prices or deadlines, and nothing a visitor types leaves the page until they press "send to the owner".
+     a = translation keys of the answer, w = word beginnings that point to the topic (all site languages, "~" = weak hint),
+     go = an extra button. To teach it something new, add a topic. */
+  const chat = $("#chat"), chatFab = $("#chatFab");
+  if (chat && chatFab) {
+    const TOPICS = [
+      { a: ["a1"], chip: "q1", w: "договор контракт contract agreement vertrag contrat sözleşme 合同 契約 계약" },
+      { a: ["a2"], chip: "q2", w: "правк исправл доработ revision edits korrektur änderung revisi retouche révision alteraç revizyon düzelt 修改 修正 수정" },
+      { a: ["a3"], chip: "q3", w: "оплат заплат плати предоплат крипт карто payment pay prepay zahlung zahlen bezahl pago pagar paiement payer pagamento ödeme crypto krypto kripto 付款 支付 支払 결제" },
+      { a: ["a4"], chip: "q4", w: "исходник исходн код доступ source code access quellcode zugäng zugang código fuente accès acceso acesso kaynak erişim 源码 源代码 ソース 소스" },
+      { a: ["a5"], chip: "q5", w: "срок долго времени дней недел long time days weeks deadline dauer dauert lange tage wochen plazo tiempo tarda délai temps prazo tempo demora süre zaman 多久 时间 工期 期間 納期 기간 얼마나걸" },
+      { a: ["as_price"], chip: "as_q_price", go: "quiz", w: "цен стоим стоит прайс бюджет сколько~ price pricing cost budget much~ preis kost teuer precio cuesta cuánto~ prix coûte combien~ preço custa quanto~ fiyat ücret kaç~ 价格 多少钱 费用 料金 価格 費用 値段 가격 비용" },
+      { a: [() => ["d1", "d12", "d23", "d23", "d1"].map((d, i) => `<b>${I18N.t(`s${i + 1}_t`)}</b> — ${I18N.t(d)}`).join("<br>")], w: "этап процесс проходит process steps stages ablauf schritte proceso etapa étape processus processo süreç aşama 流程 流れ 과정 절차" },
+      { a: ["adv6_p"], w: "поддержк хостинг домен support hosting domain maintenance wartung betreuung soporte mantenimiento hébergement suporte manutenç destek bakım 维护 托管 域名 サポート 保守 ドメイン 지원 유지보수 도메인" },
+      { a: ["as_work"], go: "#work", w: "портфолио пример кейс portfolio examples case beispiel referenz ejemplo exemple exemplo portföy örnek 案例 作品 実績 事例 포트폴리오 사례" },
+      { a: ["hero_lead"], w: "услуг делаете умеете занимаетесь services offer leistung angebot servicios hizmet serviços 服务 サービス 서비스" },
+      { a: ["as_hi"], w: "привет здравств hello hi hey hallo guten hola bonjour salut olá merhaba 你好 こんにちは 안녕" }
+    ];
+    // needs a person: individual calculation, integrations, discounts, complaints, "let me talk to a human"
+    const PERSONAL = "рассчита посчита индивидуал нестандарт интеграц crm api бот приложен скидк жалоб возврат срочно человек оператор менеджер владел лично calculat individual custom integrat discount refund urgent human manager owner berechn rabatt mensch erstatt beschwerde integrier descuento reembolso persona humano remboursement humain remise devis desconto indirim iade insan hesapla 折扣 退款 人工 割引 返金 担当 할인 환불 상담원";
+    const CJK = /[぀-ヿ㐀-鿿가-힯]/;
+    const score = (text, words) => {
+      const toks = text.match(/[\p{L}\p{N}]+/gu) || [], solid = text.replace(/\s+/g, "");
+      return words.split(" ").reduce((n, w) => {
+        const weak = w.endsWith("~"), stem = weak ? w.slice(0, -1) : w;
+        const hit = CJK.test(stem) ? solid.includes(stem) : toks.some(t => stem.length < 4 ? t === stem : t.startsWith(stem));
+        return n + (hit ? (weak ? .5 : 1) : 0);
+      }, 0);
+    };
+    // card numbers (Luhn), IBANs and "password: …" are neither kept nor sent
+    const luhn = d => [...d].reverse().reduce((s, c, i) => s + (i % 2 ? (c * 2 > 9 ? c * 2 - 9 : c * 2) : +c), 0) % 10 === 0;
+    const secret = s => (s.match(/\d(?:[ -]?\d){12,18}/g) || []).some(m => luhn(m.replace(/\D/g, "")))
+      || /\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}/.test(s) || /(парол|password|passwort|cvv|cvc|seed)[^\s:=]*\s*[:=]\s*\S/i.test(s);
+
+    const log = $("#chatLog"), askForm = $("#chatAsk"), input = $("#chatInput"), hand = $("#chatHand"), err = $("#chatErr");
+    let msgs = [{ a: ["as_hi"], chips: true }], lastQ = "", errMsg = null, lastAt = 0;
+    const act = (label, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "chat-act"; b.textContent = label; b.addEventListener("click", fn); return b; };
+    const draw = () => {
+      log.replaceChildren(...msgs.flatMap(m => {
+        const box = document.createElement("div"); box.className = "chat-msg" + (m.me ? " me" : "");
+        if (m.me) { box.textContent = m.me; return [box]; }                     // visitor's words: always plain text
+        m.a.forEach(k => { const p = document.createElement("p"); p.innerHTML = typeof k === "function" ? k() : I18N.t(k); box.append(p); });
+        const row = document.createElement("div"); row.className = "chat-acts";
+        if (m.chips) TOPICS.filter(t => t.chip).forEach(t => row.append(act(I18N.t(t.chip), () => say(I18N.t(t.chip), t))));
+        if (m.go === "quiz") row.append(act(I18N.t("as_quiz"), () => { shut(); fab.click(); }));
+        else if (m.go) row.append(act(I18N.t("as_look"), () => { shut(); $(m.go).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }));
+        if (m.pass) row.append(act(I18N.t("as_pass"), () => mode(true)));
+        return row.children.length ? [box, row] : [box];
+      }));
+      log.scrollTop = msgs.length > 1 ? log.scrollHeight : 0;
+      if (errMsg) err.innerHTML = errMsg();
+      $$("[data-privacy-page]").forEach(a => { a.href = "datenschutz.html#" + (["ru", "de"].includes(I18N.lang) ? I18N.lang : "en"); });
+    };
+    const answer = q => {
+      const text = q.toLowerCase();
+      if (q.length > 260 || score(text, PERSONAL) > 0) return { a: ["as_no"], pass: true };
+      const found = TOPICS.map(t => ({ t, n: score(text, t.w) })).sort((x, y) => y.n - x.n);
+      if (found[0].n < .5) return { a: ["as_no"], pass: true };
+      const top = found.filter(f => f.n === found[0].n).slice(0, 2).map(f => f.t);      // a tie: answer both parts
+      return { a: top.flatMap(t => t.a), go: top.find(t => t.go)?.go, pass: top[0].a[0] !== "as_hi" };
+    };
+    const say = (q, topic) => {
+      msgs.push({ me: q }); lastQ = topic ? "" : q;
+      msgs.push(topic ? { a: topic.a, go: topic.go, pass: true } : answer(q));
+      msgs = msgs.slice(-40); draw();
+    };
+    const mode = on => {
+      hand.hidden = !on; askForm.hidden = on; err.hidden = true; errMsg = null;
+      if (on) { if (lastQ && !hand.elements.about.value) hand.elements.about.value = lastQ; log.scrollTop = log.scrollHeight; hand.elements.who.focus({ preventScroll: true }); }
+    };
+    const fail = fn => { errMsg = fn; err.innerHTML = fn(); err.hidden = false; };
+    askForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const q = clean(input.value, 400);
+      if (q.length < 2 || Date.now() - lastAt < 500) return;
+      lastAt = Date.now(); input.value = "";
+      if (secret(q)) { msgs.push({ a: ["as_sens"] }); draw(); return; }
+      say(q);
+    });
+    hand.addEventListener("submit", e => {
+      e.preventDefault();
+      const btn = hand.querySelector(".btn"); if (btn.disabled) return;
+      const f = hand.elements, who = clean(f.who.value, 60), contact = clean(f.contact.value, 100), about = clean(f.about.value, 1500, true);
+      if (secret(about) || secret(who)) { fail(() => I18N.t("as_sens")); return; }
+      if (who.length < 2 || !validContact(contact) || about.length < 10) { fail(() => I18N.t("as_err")); return; }
+      btn.disabled = true; err.hidden = true; errMsg = null;
+      // same protected route as the quiz: checked again, escaped and rate-limited on the server
+      sendLead("quiz", { "Имя": who, "Контакт": contact, "Задача": "Вопрос из чата-ассистента", "Язык": I18N.lang.toUpperCase(), "О проекте": about }, clean(f.company.value, 100))
+        .then(() => { hand.reset(); lastQ = ""; mode(false); msgs.push({ a: ["as_ok"] }); draw(); })
+        .catch(x => fail(() => leadError(x)))
+        .finally(() => { btn.disabled = false; });
+    });
+    $("#chatBack").addEventListener("click", () => mode(false));
+    const open = () => { draw(); chat.classList.add("open"); chatFab.setAttribute("aria-expanded", "true"); chatFab.classList.add("hide"); if (!matchMedia("(pointer: coarse)").matches) input.focus({ preventScroll: true }); };
+    const shut = () => { if (!chat.classList.contains("open")) return; chat.classList.remove("open"); chatFab.setAttribute("aria-expanded", "false"); chatFab.classList.remove("hide"); };
+    chatFab.addEventListener("click", open);
+    $("#chatX").addEventListener("click", () => { shut(); chatFab.focus({ preventScroll: true }); });
+    log.addEventListener("click", e => { if (e.target.closest("a[href^='#']")) shut(); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) shut(); });
+    document.addEventListener("pointerdown", e => { if (!chat.contains(e.target) && !chatFab.contains(e.target)) shut(); });
+    if ($("#contact")) new IntersectionObserver(es => chatFab.classList.toggle("away", es[0].isIntersecting), { threshold: 0.15 }).observe($("#contact"));
+    I18N.onChange(draw); draw();
+  }
+
   /* Scrolling is left entirely to the browser. The former JS "inertial" wheel scroll moved the page from the
      main thread every frame: with a laptop touchpad (which already has its own momentum) the two easings fought
      each other — the page overshot and pulled back — and whenever the vortex canvas kept the main thread busy,
@@ -3250,7 +3508,7 @@ const CASES = {
       clearTimeout(moveTimer);
       moveTimer = setTimeout(() => document.body.classList.remove("about-moving"), 1100);
     };
-    const behind = [$("#header"), $("main"), $("footer"), $("#quizFab")].filter(Boolean);
+    const behind = [$("#header"), $("main"), $("footer"), $("#quizFab"), $("#chatFab")].filter(Boolean);
     const openAbout = trigger => {
       if (about.classList.contains("open")) return;                      // repeated clicks do nothing
       opener = trigger || null;
@@ -3859,6 +4117,12 @@ const CASES = {
     soft = ctx.createBiquadFilter(); soft.type = "lowpass"; soft.frequency.value = TONE[vibe] || 850; soft.Q.value = 0.5;
     master.connect(soft).connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
   }
+  // the other scenes are built ahead too (a few ms of noise each), one at a time, so neither the launch nor a switch
+  // of sphere has to wait for them
+  const buildRest = delay => {
+    const left = Object.keys(BUILDERS).filter(n => !scenes[n]);
+    if (left.length) setTimeout(() => { if (ctx && !scenes[left[0]]) ensure(left[0]); buildRest(delay); }, delay);
+  };
   function setOn(v) {
     on = v;
     btn.classList.toggle("on", v);
@@ -3873,11 +4137,7 @@ const CASES = {
         master.gain.cancelScheduledValues(ctx.currentTime);
         master.gain.setTargetAtTime(MAX_VOLUME * level, ctx.currentTime, 1.2);
         apply();
-        // pre-build the other scenes while the browser is idle: their noise buffers take a few ms each to
-        // generate, which would otherwise land exactly on the click that switches the vibe
-        // (no requestIdleCallback in Safari: wait until the launch burst is long over instead of 1.5 s into it)
-        const idle = window.requestIdleCallback || (fn => setTimeout(fn, 6000));
-        Object.keys(BUILDERS).forEach((name, i) => idle(() => { if (ctx) ensure(name); }, { timeout: 6000 + i * 1500 }));
+        buildRest(6000);
       } else if (ctx) {
         master.gain.cancelScheduledValues(ctx.currentTime);
         master.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
@@ -3910,14 +4170,20 @@ const CASES = {
     if (document.hidden) quiet(ctx.suspend()); else if (on) quiet(ctx.resume());
   });
   window.ambient = {
-    start() { if (store.get() !== "off" && level > 0) setOn(true); },   // called by the launch button
-    // called while the visitor reads the launch screen: builds the context and the first scene in advance, silent and
-    // suspended, so the launch click only resumes it. Built inside the click, it blocked the main thread for 40–70 ms
-    // on a PC (several times that on a phone) exactly as the vortex's launch burst began — the start-up stutter.
+    // called by the launch button. Sound not built yet (a very slow device)? Then it comes in after the launch burst:
+    // building it inside the click is what froze the vortex
+    start() {
+      if (store.get() === "off" || level === 0) return;
+      if (ctx) setOn(true); else setTimeout(() => { if (!on && store.get() !== "off") setOn(true); }, 3200);
+      // some browsers (Safari) only let sound start inside a tap: if it is still silent, the next tap starts it
+      const retry = () => { if (on && ctx && ctx.state === "suspended") quiet(ctx.resume()); };
+      ["pointerup", "keydown"].forEach(n => addEventListener(n, retry, { passive: true }));
+    },
+    // called during the preloader: builds everything in advance, silent and suspended, so the launch only resumes it
     prewarm() {
       if (ctx || on || store.get() === "off" || level === 0) return;
-      try { init(); ensure(vibe); quiet(ctx.suspend()); }
-      catch (e) { ctx = null; }                                  // no audio device etc.: the click simply tries again
+      try { init(); ensure(vibe); quiet(ctx.suspend()); buildRest(250); }
+      catch (e) { ctx = null; }                                  // no audio device etc.: start() tries again
     },
     setVibe(name) {                                              // called by the vibe switcher
       if (!BUILDERS[name]) return;
